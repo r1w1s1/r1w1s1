@@ -237,9 +237,17 @@ def render_section(start, now, counts, events):
              "PRs and issues are counted by creation date. Merged/open are current statuses of those PRs,",
              "not merge events in the window. Each submitted review counts once, including reviews on older PRs;",
              "pending reviews, standalone comments, commits, and merge events are excluded from the heatmap.", "",
-             "### Recent contributions", ""]
-    for e in events[:5]:
+             "### Recent contributions", "",
+             "Latest activity on up to five distinct PRs/issues.", ""]
+    seen = set()
+    for e in events:
+        # PRs and issues share a number namespace within this single repository.
+        if e["number"] in seen:
+            continue
+        seen.add(e["number"])
         lines.append(f"- {e['at'].date()} · {e['kind']} · [{markdown_title(e['title'])} (#{e['number']})]({e['url']})")
+        if len(seen) == 5:
+            break
     if not events:
         lines.append("No contributions in this window.")
     lines.extend(["", END])

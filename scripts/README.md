@@ -32,8 +32,11 @@ data is sufficient for generation; no personal access token is needed in Actions
   do not count. A PR's age does not exclude its recent reviews.
 - Each PR creation, issue creation, and submitted review contributes one heatmap
   event. Commits, merge events, review comments, and ordinary comments do not.
-- Recent activity is the five newest of those events, linked to the PR, issue,
-  or specific review. Merge and status changes do not reorder that list.
+- Recent activity shows up to five distinct PRs/issues, ordered by their newest
+  event. Each number appears once, linked to its latest PR creation, issue
+  creation, or specific review. Repeated reviews and PR/review pairs do not
+  occupy extra slots. This display-only deduplication does not change counters
+  or heatmap events. Merge and status changes do not reorder that list.
 
 PR/issue candidates come from paginated issue search. Review candidates come from
 all-time `reviewed-by:r1w1s1` PR search; every candidate's paginated review list is
@@ -78,7 +81,9 @@ policy. Manual runs also target the default branch.
 
 Local verification on 2026-12-14:
 
-- 15 offline standard-library unit tests passed, including pagination, recursive
+- 17 offline standard-library unit tests passed, including recent-list
+  deduplication, keeping tmux visible, backfilling five distinct items, unchanged
+  heatmap/counts, empty activity, pagination, recursive
   search splitting, inclusive time bounds, multiple/dismissed reviews, exclusion
   filters, XML validity, Markdown escaping, README preservation, rate-limit
   handling, malformed responses, and API/staging-failure preservation.
@@ -94,7 +99,8 @@ Local verification on 2026-12-14:
   under `/home/r1w1s1/projects/pi-projects/nixpkgs-activity/`, as required by the
   local agent test-file policy. They are not deployed profile assets.
 
-The user approved committing and pushing this implementation after local review.
-Next action after deployment: manually run the workflow and verify its first
-atomic publication on GitHub. The remote workflow has not yet been executed;
-its authenticated publication path requires the files to be on GitHub first.
+The user approved committing and pushing the recent-list deduplication fix.
+The initial workflow completed successfully in [run 49351022974](https://github.com/r1w1s1/r1w1s1/actions/runs/49351022974)
+and published commit `378d856`; that generated update was preserved when integrating
+this fix. Next action after deployment: verify that the next automated update
+keeps five distinct entries, including tmux while it remains among the newest.
