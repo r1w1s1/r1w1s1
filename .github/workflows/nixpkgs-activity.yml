@@ -1,0 +1,75 @@
+name: Nixpkgs contribution activity
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nixpkgs-activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'r1w1s1/r1w1s1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      # Use the GitHub API for delivery; no SSH key or Git HTTPS remote is needed.
+      - name: Load an exact default-branch snapshot
+        shell: python
+        run: |
+          import base64, json, os, pathlib, urllib.parse, urllib.request
+          root = 'https://api.github.com/repos/r1w1s1/r1w1s1'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28'}
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(root + path, headers=headers), timeout=45) as response:
+                  return json.load(response)
+          branch = urllib.parse.quote(os.environ['DEFAULT_BRANCH'], safe='')
+          sha = get('/git/ref/heads/' + branch)['object']['sha']
+          tree = get('/git/commits/' + sha)['tree']['sha']
+          for name in ('README.md', 'scripts/nixpkgs-activity.py'):
+              data = get('/contents/' + name + '?ref=' + sha)
+              path = pathlib.Path(name)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(base64.b64decode(data['content']))
+          with open(os.environ['GITHUB_ENV'], 'a') as handle:
+              handle.write(f'BASE_SHA={sha}\nBASE_TREE={tree}\n')
+      - name: Generate activity
+        run: python3 scripts/nixpkgs-activity.py
+      - name: Publish generated files atomically
+        shell: python
+        run: |
+          import json, os, pathlib, urllib.parse, urllib.request
+          root = 'https://api.github.com/repos/r1w1s1/r1w1s1'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28'}
+          def request(path, body, method='POST'):
+              req = urllib.request.Request(root + path, data=json.dumps(body).encode(),
+                                           headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  return json.load(response)
+          entries = [{'path': name, 'mode': '100644', 'type': 'blob',
+                      'content': pathlib.Path(name).read_text(encoding='utf-8')}
+                     for name in ('README.md', 'nixpkgs-activity.svg')]
+          tree = request('/git/trees', {'base_tree': os.environ['BASE_TREE'], 'tree': entries})
+          if tree['sha'] == os.environ['BASE_TREE']:
+              print('No generated changes')
+              raise SystemExit(0)
+          commit = request('/git/commits', {'message': 'docs: update Nixpkgs contribution activity',
+                           'tree': tree['sha'], 'parents': [os.environ['BASE_SHA']]})
+          branch = urllib.parse.quote(os.environ['DEFAULT_BRANCH'], safe='')
+          # A concurrent branch change makes this non-fast-forward: fail, never overwrite it.
+          request('/git/refs/heads/' + branch, {'sha': commit['sha'], 'force': False}, 'PATCH')
+          print('Published activity update')
