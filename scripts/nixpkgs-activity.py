@@ -232,7 +232,7 @@ def render_section(start, now, counts, events):
     lines = [BEGIN, "## Nixpkgs Contribution Activity", "",
              "![Nixpkgs contribution heatmap](nixpkgs-activity.svg)", "",
              f"**{start.date()} – {now.date()} (365 UTC calendar days, including today).**",
-             f"Updated {iso(now)}. Only `{USER}` contributions to [`{REPO}`](https://github.com/{REPO}).", "",
+             f"Updated {now.date()} UTC. Only `{USER}` contributions to [`{REPO}`](https://github.com/{REPO}).", "",
              f"**PRs: {counts['prs']} · Merged: {counts['merged']} · Open: {counts['open']} · Issues: {counts['issues']} · Reviews: {counts['reviews']}**", "",
              "PRs and issues are counted by creation date. Merged/open are current statuses of those PRs,",
              "not merge events in the window. Each submitted review counts once, including reviews on older PRs;",
