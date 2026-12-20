@@ -23,10 +23,10 @@ NixOS · XLibre · bspwm · xterm · tmux
 
 ![Nixpkgs contribution heatmap](nixpkgs-activity.svg)
 
-**2025-12-20 – 2026-12-19 (365 UTC calendar days, including today).**
-Updated 2026-12-19T12:30:58Z. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
+**2025-12-21 – 2026-12-20 (365 UTC calendar days, including today).**
+Updated 2026-12-20T12:37:37Z. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
 
-**PRs: 12 · Merged: 8 · Open: 3 · Issues: 0 · Reviews: 3**
+**PRs: 13 · Merged: 9 · Open: 3 · Issues: 0 · Reviews: 3**
 
 PRs and issues are counted by creation date. Merged/open are current statuses of those PRs,
 not merge events in the window. Each submitted review counts once, including reviews on older PRs;
@@ -36,10 +36,10 @@ pending reviews, standalone comments, commits, and merge events are excluded fro
 
 Latest activity on up to five distinct PRs/issues.
 
+- 2026-12-19 · PR · [foot: 1.28.0 -&gt; 1.29.0 (#604628)](https://github.com/NixOS/nixpkgs/pull/604628)
 - 2026-12-12 · Review · [hyprscreenshot: init at 0.1.0 (#599005)](https://github.com/NixOS/nixpkgs/pull/599005#pullrequestreview-6309439307)
 - 2026-12-09 · PR · [tmux: 3.8 -&gt; 3.8a (#599888)](https://github.com/NixOS/nixpkgs/pull/599888)
 - 2026-12-08 · Review · [hypriv: init at 0.1.0 (#599049)](https://github.com/NixOS/nixpkgs/pull/599049#pullrequestreview-6239770588)
 - 2026-12-08 · PR · [hyprutils: 0.14.4 -&gt; 0.14.5 (#599043)](https://github.com/NixOS/nixpkgs/pull/599043)
-- 2026-12-07 · PR · [hyprtoolkit: 0.7.0 -&gt; 0.8.0 (#598969)](https://github.com/NixOS/nixpkgs/pull/598969)
 
 <!-- nixpkgs-activity:end -->
