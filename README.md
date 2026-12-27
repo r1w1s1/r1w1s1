@@ -23,10 +23,10 @@ NixOS · XLibre · bspwm · xterm · tmux
 
 ![Nixpkgs contribution heatmap](nixpkgs-activity.svg)
 
-**2025-12-27 – 2026-12-26 (365 UTC calendar days, including today).**
-Updated 2026-12-26 UTC. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
+**2025-12-28 – 2026-12-27 (365 UTC calendar days, including today).**
+Updated 2026-12-27 UTC. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
 
-**PRs: 16 · Merged: 11 · Open: 4 · Issues: 0 · Reviews: 4**
+**PRs: 16 · Merged: 11 · Open: 4 · Issues: 0 · Reviews: 5**
 
 PRs and issues are counted by creation date. Merged/open are current statuses of those PRs,
 not merge events in the window. Each submitted review counts once, including reviews on older PRs;
@@ -36,7 +36,7 @@ pending reviews, standalone comments, commits, and merge events are excluded fro
 
 Latest activity on up to five distinct PRs/issues.
 
-- 2026-12-26 · Review · [hyprscreenshot 0.1.1 (#607674)](https://github.com/NixOS/nixpkgs/pull/607674#pullrequestreview-6516721903)
+- 2026-12-27 · Review · [hyprscreenshot 0.1.1 (#607674)](https://github.com/NixOS/nixpkgs/pull/607674#pullrequestreview-6519024493)
 - 2026-12-26 · PR · [tmux: add r1w1s1 as maintainer (#607495)](https://github.com/NixOS/nixpkgs/pull/607495)
 - 2026-12-24 · PR · [msedit: 2.0.0 -&gt; 2.1.0 (#606944)](https://github.com/NixOS/nixpkgs/pull/606944)
 - 2026-12-20 · PR · [fvwm3: 1.1.5 -&gt; 1.1.6 (#605157)](https://github.com/NixOS/nixpkgs/pull/605157)
