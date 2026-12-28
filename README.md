@@ -23,8 +23,8 @@ NixOS · XLibre · bspwm · xterm · tmux
 
 ![Nixpkgs contribution heatmap](nixpkgs-activity.svg)
 
-**2025-12-28 – 2026-12-27 (365 UTC calendar days, including today).**
-Updated 2026-12-27 UTC. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
+**2025-12-29 – 2026-12-28 (365 UTC calendar days, including today).**
+Updated 2026-12-28 UTC. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
 
 **PRs: 16 · Merged: 11 · Open: 4 · Issues: 0 · Reviews: 5**
 
