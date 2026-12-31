@@ -26,7 +26,7 @@ NixOS · XLibre · bspwm · xterm · tmux
 **2026-01-01 – 2026-12-31 (365 UTC calendar days, including today).**
 Updated 2026-12-31 UTC. Only `r1w1s1` contributions to [`NixOS/nixpkgs`](https://github.com/NixOS/nixpkgs).
 
-**PRs: 16 · Merged: 11 · Open: 4 · Issues: 0 · Reviews: 5**
+**PRs: 16 · Merged: 12 · Open: 3 · Issues: 0 · Reviews: 5**
 
 PRs and issues are counted by creation date. Merged/open are current statuses of those PRs,
 not merge events in the window. Each submitted review counts once, including reviews on older PRs;
